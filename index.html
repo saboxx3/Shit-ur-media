@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💩 SHIT UR MEDIA</title>
+    <meta name="description"
+        content="Videoları düşük kaliteye dönüştür, meme yap! FFmpeg destekli profesyonel meme oluşturucu.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="grid-overlay"></div>
+        <!-- Extreme mode extra effects -->
+        <div class="chaos-overlay"></div>
+        <div class="glitch-lines"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <span class="logo-emoji">💩</span>
+                <h1><span class="title-main">SHIT UR</span><br><span class="accent-text">MEDIA</span></h1>
+            </div>
+            <p class="subtitle">Videoları çöp kaliteye dönüştür • FFmpeg Powered</p>
+        </header>
+
+        <main>
+            <!-- Mode Selector -->
+            <div class="mode-selector" id="modeSelector">
+                <div class="mode-card active" data-mode="normal" id="normalMode">
+                    <div class="mode-icon">🎬</div>
+                    <h3>Normal Mod</h3>
+                    <p>Klasik düşük kalite meme</p>
+                </div>
+                <div class="mode-card" data-mode="extreme" id="extremeMode">
+                    <div class="mode-icon">💀</div>
+                    <h3>EXTREME MOD</h3>
+                    <p>Ultra bozuk, earrape, glitch</p>
+                    <div class="extreme-badge">🔥 CHAOS</div>
+                </div>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="card upload-card" id="uploadSection">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-visual">
+                        <div class="upload-ring"></div>
+                        <div class="upload-icon">📁</div>
+                    </div>
+                    <div class="upload-text">
+                        <h3>Video Yükle</h3>
+                        <p>Sürükle bırak veya tıkla</p>
+                    </div>
+                    <input type="file" id="fileInput" accept="video/*" hidden>
+                </div>
+                <div class="file-info" id="fileInfo"></div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="card preview-card" id="previewSection" style="display: none;">
+                <div class="card-header">
+                    <span class="card-icon">👁️</span>
+                    <h3>Önizleme</h3>
+                </div>
+                <video id="videoPreview" controls></video>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="card controls-card">
+                <div class="card-header">
+                    <span class="card-icon">⚙️</span>
+                    <h3>Kalite Ayarları</h3>
+                </div>
+
+                <div class="controls-grid">
+                    <div class="control-item">
+                        <div class="control-header">
+                            <span class="control-label">🎞️ FPS</span>
+                            <span class="control-value" id="fpsValue">15</span>
+                        </div>
+                        <input type="range" id="fpsSlider" min="1" max="30" value="15" class="slider">
+                        <div class="control-hints">
+                            <span>1 (PowerPoint)</span>
+                            <span>30 (Smooth)</span>
+                        </div>
+                    </div>
+
+                    <div class="control-item">
+                        <div class="control-header">
+                            <span class="control-label">📐 Çözünürlük</span>
+                            <span class="control-value" id="resolutionValue">50%</span>
+                        </div>
+                        <input type="range" id="resolutionSlider" min="5" max="100" value="50" class="slider">
+                        <div class="control-hints">
+                            <span>5% (Piksel)</span>
+                            <span>100% (Orijinal)</span>
+                        </div>
+                    </div>
+
+                    <div class="control-item">
+                        <div class="control-header">
+                            <span class="control-label">📹 Video Bitrate</span>
+                            <span class="control-value" id="bitrateValue">200 kbps</span>
+                        </div>
+                        <input type="range" id="bitrateSlider" min="10" max="2000" value="200" step="10" class="slider">
+                        <div class="control-hints">
+                            <span>10k (Çöp)</span>
+                            <span>2000k (İyi)</span>
+                        </div>
+                    </div>
+
+                    <div class="control-item">
+                        <div class="control-header">
+                            <span class="control-label">🔊 Ses Bitrate</span>
+                            <span class="control-value" id="audioBitrateValue">32 kbps</span>
+                        </div>
+                        <input type="range" id="audioBitrateSlider" min="8" max="192" value="32" step="8"
+                            class="slider">
+                        <div class="control-hints">
+                            <span>8k (Telefon)</span>
+                            <span>192k (Normal)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Effects Section -->
+                <div class="effects-section">
+                    <h4>✨ Efektler</h4>
+                    <div class="effects-grid">
+                        <label class="effect-toggle">
+                            <input type="checkbox" id="deepFry" checked>
+                            <span class="toggle-visual">
+                                <span class="toggle-dot"></span>
+                            </span>
+                            <span class="toggle-label">🔥 Deep Fry</span>
+                        </label>
+
+                        <label class="effect-toggle extreme-only" style="display: none;">
+                            <input type="checkbox" id="bassBoost" checked>
+                            <span class="toggle-visual">
+                                <span class="toggle-dot"></span>
+                            </span>
+                            <span class="toggle-label">🔈 Bass Boost</span>
+                        </label>
+
+                        <label class="effect-toggle extreme-only" style="display: none;">
+                            <input type="checkbox" id="earrape" checked>
+                            <span class="toggle-visual">
+                                <span class="toggle-dot"></span>
+                            </span>
+                            <span class="toggle-label">💀 Earrape</span>
+                        </label>
+
+                        <label class="effect-toggle extreme-only" style="display: none;">
+                            <input type="checkbox" id="speedChange">
+                            <span class="toggle-visual">
+                                <span class="toggle-dot"></span>
+                            </span>
+                            <span class="toggle-label">⚡ Rastgele Hız</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Extreme Mode Intensity -->
+                <div class="extreme-controls" id="extremeControls" style="display: none;">
+                    <div class="control-item chaos-control">
+                        <div class="control-header">
+                            <span class="control-label">💀 Bozulma Seviyesi</span>
+                            <span class="control-value extreme-value" id="chaosValue">50%</span>
+                        </div>
+                        <input type="range" id="chaosSlider" min="1" max="100" value="50" class="slider extreme-slider">
+                        <div class="control-hints">
+                            <span>Hafif</span>
+                            <span>KAOS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="action-section">
+                <button id="processBtn" class="btn-primary" disabled>
+                    <span class="btn-icon">💩</span>
+                    <span class="btn-text">SHIT IT!</span>
+                    <span class="btn-bg"></span>
+                </button>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="card progress-card" id="progressSection" style="display: none;">
+                <div class="progress-content">
+                    <div class="progress-loader">
+                        <div class="loader-ring"></div>
+                        <span class="loader-emoji" id="loaderEmoji">💩</span>
+                    </div>
+                    <div class="progress-info">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                            <div class="progress-glow"></div>
+                        </div>
+                        <p class="progress-text" id="progressText">İşleniyor...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div class="card result-card" id="resultSection" style="display: none;">
+                <div class="result-header">
+                    <span class="result-icon">✅</span>
+                    <h2>Video Bozuldu!</h2>
+                </div>
+                <video id="resultVideo" controls></video>
+                <a id="downloadLink" class="btn-download" download>
+                    <span>📥</span> İNDİR
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>FFmpeg ile yapılmıştır</p>
+                <span class="footer-emoji">💩</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
